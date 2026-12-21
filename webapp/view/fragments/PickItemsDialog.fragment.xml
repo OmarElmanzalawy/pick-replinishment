@@ -9,7 +9,10 @@
             </columns>
             <items>
                 <ColumnListItem type="Active">
-                    <Text text="{view>product}"/>
+                    <VBox>
+                        <Text text="{view>product}"/>
+                        <Text text="{view>desc}" tooltip="{view>desc}" maxLines="1" class="prDesc"/>
+                    </VBox>
                     <Text text="{view>batch}"/>
                     <Text text="{view>qty}"/>
                     <Text text="{view>uom}"/>

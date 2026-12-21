@@ -15,29 +15,26 @@
 
         <!-- Screen 2: Replenish -->
         <VBox id="replenishScreen" visible="{= ${view>/screen} === 'replenish' }">
-            <Panel class="prCard">
-                <HBox alignItems="Center">
+            <!-- Section 1: Source item -->
+            <Panel class="prCard" headerText="{i18n>sectionSource}">
+                <HBox alignItems="Center" class="sapUiTinyMarginBottom">
                     <Label text="{i18n>pickHU}" class="sapUiTinyMarginEnd"/>
                     <Link text="{view>/pickHU}" press=".onOpenPickItems"/>
-                </HBox>
-            </Panel>
-
-            <Panel class="prCard">
-                <HBox alignItems="Center">
-                    <Label text="{i18n>sourceBin}" class="sapUiTinyMarginEnd"/>
+                    <Label text="{i18n>sourceBin}" class="sapUiMediumMarginBegin sapUiTinyMarginEnd"/>
                     <Text text="{view>/sourceBin}"/>
                 </HBox>
-            </Panel>
-
-            <Panel class="prCard">
+                
+                <HBox gap="1rem" alignItems="Center">
                 <Label text="{i18n>scanEAN}" labelFor="eanInput"/>
-                <Input id="eanInput" placeholder="{i18n>eanPlaceholder}"
-                    submit=".onEANSubmit" liveChange=".onAnyInput"/>
-            </Panel>
+                <Input id="eanInput" placeholder="{i18n>eanPlaceholder}" width="12rem"
+                    maxLength="20" submit=".onEANSubmit" liveChange=".onAnyInput"/>
+                </HBox>
+                
 
-            <Panel class="prCard">
-                <Text text="{i18n>selectProductHint}" visible="{= ${view>/selected}.length === 0 }"/>
-                <Table id="selectedTable" items="{view>/selected}" visible="{= ${view>/selected}.length > 0 }">
+                <Text text="{i18n>selectProductHint}" class="sapUiSmallMarginTop"
+                    visible="{= ${view>/selected}.length === 0 }"/>
+                <Table id="selectedTable" class="sapUiSmallMarginTop" items="{view>/selected}"
+                    visible="{= ${view>/selected}.length > 0 }">
                     <columns>
                         <Column><Text text="{i18n>product}"/></Column>
                         <Column><Text text="{i18n>batch}"/></Column>
@@ -48,7 +45,11 @@
                     </columns>
                     <items>
                         <ColumnListItem>
-                            <Text text="{view>product}"/>
+                            <VBox>
+                                <Text text="{view>product}"/>
+                                <Text text="{view>desc}" tooltip="{view>desc}" maxLines="1"
+                                    class="prDesc"/>
+                            </VBox>
                             <Text text="{view>batch}"/>
                             <Text text="{view>qty} {view>uom}"/>
                             <Text text="{view>/sqty}"/>
@@ -60,35 +61,36 @@
                 </Table>
             </Panel>
 
-            <Panel class="prCard">
+            <!-- Section 2: Destination -->
+            <Panel class="prCard" headerText="{i18n>sectionDestination}">
                 <Label text="{i18n>scanDestHU}" labelFor="destHUInput"/>
                 <Input id="destHUInput" placeholder="{i18n>destHUPlaceholder}"
+                    enabled="{= ${view>/selected}.length > 0 }"
                     submit=".onDestHUSubmit" liveChange=".onAnyInput"/>
-            </Panel>
 
-            <Panel class="prCard">
-                <Label text="{i18n>destBin}" labelFor="destBinInput"/>
+                <Label text="{i18n>destBin}" labelFor="destBinInput" class="sapUiSmallMarginTop"/>
                 <Input id="destBinInput" placeholder="{i18n>destBinPlaceholder}"
+                    enabled="{= ${view>/selected}.length > 0 }"
                     submit=".onDestBinSubmit" liveChange=".onAnyInput"/>
-            </Panel>
 
-            <Table class="prCard" headerText="{i18n>huHistory}" items="{view>/history}"
-                noDataText="{i18n>noHistory}">
-                <columns>
-                    <Column><Text text="{i18n>hu}"/></Column>
-                    <Column><Text text="{i18n>product}"/></Column>
-                    <Column><Text text="{i18n>batch}"/></Column>
-                    <Column><Text text="{i18n>time}"/></Column>
-                </columns>
-                <items>
-                    <ColumnListItem>
-                        <Text text="{view>hu}"/>
-                        <Text text="{view>product}"/>
-                        <Text text="{view>batch}"/>
-                        <Text text="{view>time}"/>
-                    </ColumnListItem>
-                </items>
-            </Table>
+                <Table class="sapUiSmallMarginTop" headerText="{i18n>huHistory}"
+                    items="{view>/history}" noDataText="{i18n>noHistory}">
+                    <columns>
+                        <Column><Text text="{i18n>hu}"/></Column>
+                        <Column><Text text="{i18n>product}"/></Column>
+                        <Column><Text text="{i18n>batch}"/></Column>
+                        <Column><Text text="{i18n>time}"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <Text text="{view>hu}"/>
+                            <Text text="{view>product}"/>
+                            <Text text="{view>batch}"/>
+                            <Text text="{view>time}"/>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
         </VBox>
 
         <footer>

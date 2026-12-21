@@ -9,9 +9,9 @@ sap.ui.define([
     const VALID_PICK_HU = "PHU1";
     const SOURCE_BIN = "BIN0005";
     const getStaticLines = () => [
-        { id: 1, product: "Prod1", batch: "Batch1", qty: 4, ean: "E1", dbin: "BIN1001", uom: "ICS" },
-        { id: 2, product: "Prod1", batch: "Batch2", qty: 5, ean: "E1", dbin: "BIN1001", uom: "ICS" },
-        { id: 3, product: "Prod2", batch: "Batch3", qty: 3, ean: "E2", dbin: "BIN1001", uom: "ICS" }
+        { id: 1, product: "Prod1", desc: "Nescafe Gold Instant Coffee 200g Jar gposaehgposahgeposahegpohsaegpohsapgehw", batch: "Batch1", qty: 4, ean: "E1", dbin: "BIN1001", uom: "ICS" },
+        { id: 2, product: "Prod1", desc: "Nescafe Gold Instant Coffee 200g Jar", batch: "Batch2", qty: 5, ean: "E1", dbin: "BIN1001", uom: "ICS" },
+        { id: 3, product: "Prod2", desc: "KitKat 4 Finger Chocolate Wafer Bar 41.5g", batch: "Batch3", qty: 3, ean: "E2", dbin: "BIN1001", uom: "ICS" }
     ];
 
     return Controller.extend("pickreplinishment.controller.View1", {

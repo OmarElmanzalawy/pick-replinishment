@@ -2,6 +2,12 @@
 	margin-bottom: 1rem;
 }
 
+.prDesc {
+	color: #6a6d70;
+	font-size: 0.75rem;
+	max-width: 14rem;
+}
+
 .prMessageStrip {
 	width: 100%;
 }
