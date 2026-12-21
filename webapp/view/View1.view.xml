@@ -1,0 +1,101 @@
+<mvc:View controllerName="pickreplinishment.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}" class="sapUiResponsiveContentPadding">
+
+        <!-- Screen 1: Scan Pick HU -->
+        <VBox id="scanScreen" visible="{= ${view>/screen} === 'scan' }">
+            <Panel class="prCard">
+                <Label text="{i18n>scanPickHU}" labelFor="pickHUInput"/>
+                <Input id="pickHUInput" placeholder="{i18n>pickHUPlaceholder}"
+                    submit=".onPickHUSubmit" liveChange=".onAnyInput"/>
+            </Panel>
+        </VBox>
+
+        <!-- Screen 2: Replenish -->
+        <VBox id="replenishScreen" visible="{= ${view>/screen} === 'replenish' }">
+            <Panel class="prCard">
+                <HBox alignItems="Center">
+                    <Label text="{i18n>pickHU}" class="sapUiTinyMarginEnd"/>
+                    <Link text="{view>/pickHU}" press=".onOpenPickItems"/>
+                </HBox>
+            </Panel>
+
+            <Panel class="prCard">
+                <HBox alignItems="Center">
+                    <Label text="{i18n>sourceBin}" class="sapUiTinyMarginEnd"/>
+                    <Text text="{view>/sourceBin}"/>
+                </HBox>
+            </Panel>
+
+            <Panel class="prCard">
+                <Label text="{i18n>scanEAN}" labelFor="eanInput"/>
+                <Input id="eanInput" placeholder="{i18n>eanPlaceholder}"
+                    submit=".onEANSubmit" liveChange=".onAnyInput"/>
+            </Panel>
+
+            <Panel class="prCard">
+                <Text text="{i18n>selectProductHint}" visible="{= ${view>/selected}.length === 0 }"/>
+                <Table id="selectedTable" items="{view>/selected}" visible="{= ${view>/selected}.length > 0 }">
+                    <columns>
+                        <Column><Text text="{i18n>product}"/></Column>
+                        <Column><Text text="{i18n>batch}"/></Column>
+                        <Column hAlign="End"><Text text="{i18n>qty}"/></Column>
+                        <Column hAlign="End"><Text text="{i18n>sqty}"/></Column>
+                        <Column hAlign="End"><Text text="{i18n>pqty}"/></Column>
+                        <Column><Text text="{i18n>destBin}"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <Text text="{view>product}"/>
+                            <Text text="{view>batch}"/>
+                            <Text text="{view>qty} {view>uom}"/>
+                            <Text text="{view>/sqty}"/>
+                            <Input value="{path: 'view>/pqty'}" type="Number"
+                                width="5rem" change=".onPQtyChange"/>
+                            <Text text="{view>dbin}"/>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+
+            <Panel class="prCard">
+                <Label text="{i18n>scanDestHU}" labelFor="destHUInput"/>
+                <Input id="destHUInput" placeholder="{i18n>destHUPlaceholder}"
+                    submit=".onDestHUSubmit" liveChange=".onAnyInput"/>
+            </Panel>
+
+            <Panel class="prCard">
+                <Label text="{i18n>destBin}" labelFor="destBinInput"/>
+                <Input id="destBinInput" placeholder="{i18n>destBinPlaceholder}"
+                    submit=".onDestBinSubmit" liveChange=".onAnyInput"/>
+            </Panel>
+
+            <Table class="prCard" headerText="{i18n>huHistory}" items="{view>/history}"
+                noDataText="{i18n>noHistory}">
+                <columns>
+                    <Column><Text text="{i18n>hu}"/></Column>
+                    <Column><Text text="{i18n>product}"/></Column>
+                    <Column><Text text="{i18n>batch}"/></Column>
+                    <Column><Text text="{i18n>time}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <Text text="{view>hu}"/>
+                        <Text text="{view>product}"/>
+                        <Text text="{view>batch}"/>
+                        <Text text="{view>time}"/>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+
+        <footer>
+            <OverflowToolbar>
+                <MessageStrip text="{view>/message/text}" type="{view>/message/type}"
+                    showIcon="true" class="prMessageStrip"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

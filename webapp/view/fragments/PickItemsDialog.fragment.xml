@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="{i18n>pickItemsTitle}" contentWidth="40rem">
+        <Table items="{view>/pickItems}" mode="SingleSelectMaster" itemPress=".onPickItemSelected">
+            <columns>
+                <Column><Text text="{i18n>product}"/></Column>
+                <Column><Text text="{i18n>batch}"/></Column>
+                <Column hAlign="End"><Text text="{i18n>qty}"/></Column>
+                <Column><Text text="{i18n>uom}"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Active">
+                    <Text text="{view>product}"/>
+                    <Text text="{view>batch}"/>
+                    <Text text="{view>qty}"/>
+                    <Text text="{view>uom}"/>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <endButton>
+            <Button text="{i18n>close}" press=".onClosePickItems"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

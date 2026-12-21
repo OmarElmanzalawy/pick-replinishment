@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="{i18n>eanItemsTitle}" contentWidth="40rem">
+        <Table items="{view>/eanItems}" mode="SingleSelectMaster" itemPress=".onEanItemSelected">
+            <columns>
+                <Column><Text text="{i18n>product}"/></Column>
+                <Column><Text text="{i18n>batch}"/></Column>
+                <Column hAlign="End"><Text text="{i18n>qty}"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Active">
+                    <Text text="{view>product}"/>
+                    <Text text="{view>batch}"/>
+                    <Text text="{view>qty}"/>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <endButton>
+            <Button text="{i18n>close}" press=".onCloseEanItems"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
