@@ -75,7 +75,6 @@ sap.ui.define([
             this._model.setProperty("/selected", [{ ...oLine }]);
             this._model.setProperty("/sqty", 0);
             this._model.setProperty("/pqty", oLine.Qty);
-            this._focus("destHUInput");
         },
 
         _resetSelection() {
@@ -109,8 +108,14 @@ sap.ui.define([
             });
         },
 
-        _closeDialog(sName) {
-            this._dialogs?.[sName]?.then((oDialog) => oDialog.close());
+        // A closing dialog returns the focus to where it was, so sFocusId is only focused after that.
+        _closeDialog(sName, sFocusId) {
+            this._dialogs?.[sName]?.then((oDialog) => {
+                if (sFocusId) {
+                    oDialog.attachEventOnce("afterClose", () => this.byId(sFocusId).focus());
+                }
+                oDialog.close();
+            });
         },
 
         /* ---------- screen 1 ---------- */
@@ -151,7 +156,7 @@ sap.ui.define([
         onPickItemSelected(oEvent) {
             const oLine = oEvent.getParameter("listItem").getBindingContext("view").getObject();
             this._selectLine(oLine);
-            this._closeDialog("pick");
+            this._closeDialog("pick", "destHUInput");
         },
 
         onClosePickItems() {
@@ -168,7 +173,8 @@ sap.ui.define([
                 return this._error("msgInvalidEAN");
             }
             if (aMatches.length === 1) {
-                return this._selectLine(aMatches[0]);
+                this._selectLine(aMatches[0]);
+                return this._focus("destHUInput");
             }
             this._model.setProperty("/eanItems", aMatches);
             this._openDialog("ean", "EanItemsDialog");
@@ -177,7 +183,7 @@ sap.ui.define([
         onEanItemSelected(oEvent) {
             const oLine = oEvent.getParameter("listItem").getBindingContext("view").getObject();
             this._selectLine(oLine);
-            this._closeDialog("ean");
+            this._closeDialog("ean", "destHUInput");
         },
 
         onCloseEanItems() {
@@ -197,6 +203,7 @@ sap.ui.define([
                 return this._error("msgInvalidPQty");
             }
             this._model.setProperty("/pqty", iValue);
+            oInput.setValue(iValue);
         },
 
         onDestHUSubmit(oEvent) {
