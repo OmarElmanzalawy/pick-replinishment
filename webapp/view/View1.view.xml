@@ -62,8 +62,8 @@
                             <Text text="{view>Batch}"/>
                             <Text text="{view>Qty} {view>Uom}"/>
                             <Text text="{view>/sqty}"/>
-                            <Input value="{path: 'view>/pqty'}" type="Number"
-                                width="5rem" change=".onPQtyChange"/>
+                            <Input value="{path: 'view>/pqty', mode: 'OneWay'}" type="Number"
+                                width="5rem" change=".onPQtyChange" liveChange=".onAnyInput"/>
                             <Text text="{view>Destbin}"/>
                         </ColumnListItem>
                     </items>
