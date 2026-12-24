@@ -1,0 +1,19 @@
+[
+  { "Lgnum": "W001", "Product": "FG-10001", "Ean": "6291000100010",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10001", "Ean": "16291000100017", "Uom": "CS" },
+  { "Lgnum": "W001", "Product": "FG-10002", "Ean": "6291000100027",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10002", "Ean": "16291000100024", "Uom": "CS" },
+  { "Lgnum": "W001", "Product": "FG-10003", "Ean": "6291000100034",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10003", "Ean": "7891000100035",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10004", "Ean": "6291000100041",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10005", "Ean": "6291000100058",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10006", "Ean": "6291000100065",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10006", "Ean": "16291000100062", "Uom": "CS" },
+  { "Lgnum": "W001", "Product": "FG-10007", "Ean": "6291000100072",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10008", "Ean": "6291000100089",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10009", "Ean": "6291000100096",  "Uom": "PAC" },
+  { "Lgnum": "W001", "Product": "FG-10010", "Ean": "6291000100102",  "Uom": "EA" },
+  { "Lgnum": "W001", "Product": "FG-10010", "Ean": "16291000100109", "Uom": "CS" },
+  { "Lgnum": "W002", "Product": "FG-10001", "Ean": "16291000100017", "Uom": "CS" },
+  { "Lgnum": "W002", "Product": "FG-10005", "Ean": "6291000100058",  "Uom": "EA" }
+]
