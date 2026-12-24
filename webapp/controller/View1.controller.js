@@ -5,9 +5,6 @@ sap.ui.define([
 ], (Controller, Fragment, JSONModel) => {
     "use strict";
 
-    // Only Pick HU accepted for now, its tasks come from the mock data.
-    const VALID_PICK_HU = "10000000000000000001";
-
     return Controller.extend("pickreplinishment.controller.View1", {
         onInit() {
             this._lines = [];
@@ -126,11 +123,16 @@ sap.ui.define([
 
         onPickHUSubmit(oEvent) {
             const oInput = oEvent.getSource();
-            if (oInput.getValue().trim() !== VALID_PICK_HU) {
-                return this._error("msgInvalidPickHU");
-            }
-            this._lines = this._getTasks(VALID_PICK_HU);
-            this._model.setProperty("/pickHU", VALID_PICK_HU);
+            const sPickHU = oInput.getValue().trim();
+            const aTasks = this._getTasks(sPickHU);
+            if (!aTasks.length) { return this._error("msgInvalidPickHU"); }
+
+            // Status "C" is assumed to mean completed, to be confirmed with the ABAP team.
+            const aOpenTasks = aTasks.filter((oTask) => oTask.Status !== "C");
+            if (!aOpenTasks.length) { return this._error("msgNoOpenTasks"); }
+
+            this._lines = aOpenTasks;
+            this._model.setProperty("/pickHU", sPickHU);
             this._model.setProperty("/sourceBin", this._lines[0].Sbin);
             this._model.setProperty("/warehouse", this._lines[0].Lgnum);
             this._model.setProperty("/screen", "replenish");
