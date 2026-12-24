@@ -10,12 +10,12 @@
             <items>
                 <ColumnListItem type="Active">
                     <VBox>
-                        <Text text="{view>product}"/>
-                        <Text text="{view>desc}" tooltip="{view>desc}" maxLines="1" class="prDesc"/>
+                        <Text text="{view>Product}"/>
+                        <Text text="{view>ProductDesc}" tooltip="{view>ProductDesc}" maxLines="1" class="prDesc"/>
                     </VBox>
-                    <Text text="{view>batch}"/>
-                    <Text text="{view>qty}"/>
-                    <Text text="{view>uom}"/>
+                    <Text text="{view>Batch}"/>
+                    <Text text="{view>Qty}"/>
+                    <Text text="{view>Uom}"/>
                 </ColumnListItem>
             </items>
         </Table>

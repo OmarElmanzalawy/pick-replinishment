@@ -17,11 +17,20 @@
         <VBox id="replenishScreen" visible="{= ${view>/screen} === 'replenish' }">
             <!-- Section 1: Source item -->
             <Panel class="prCard" headerText="{i18n>sectionSource}">
-                <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                <HBox alignItems="Center" wrap="Wrap" class="sapUiTinyMarginBottom">
                     <Label text="{i18n>pickHU}" class="sapUiTinyMarginEnd"/>
                     <Link text="{view>/pickHU}" press=".onOpenPickItems"/>
                     <Label text="{i18n>sourceBin}" class="sapUiMediumMarginBegin sapUiTinyMarginEnd"/>
-                    <Text text="{view>/sourceBin}"/>
+                    <Text text="{view>/sourceBin}" class="sapUiMediumMarginEnd"/>
+                    <Label text="{i18n>warehouse}" class="sapUiTinyMarginEnd"/>
+                    <Text text="{view>/warehouse}"/>
+                </HBox>
+                <HBox alignItems="Center" wrap="Wrap" class="sapUiTinyMarginBottom"
+                    visible="{= ${view>/selected}.length > 0 }">
+                    <Label text="{i18n>warehouseTask}" class="sapUiTinyMarginEnd"/>
+                    <Text text="{view>/selected/0/Tanum}" class="sapUiMediumMarginEnd"/>
+                    <Label text="{i18n>taskItem}" class="sapUiTinyMarginEnd"/>
+                    <Text text="{view>/selected/0/Tapos}"/>
                 </HBox>
                 
                 <HBox gap="1rem" alignItems="Center">
@@ -46,16 +55,16 @@
                     <items>
                         <ColumnListItem>
                             <VBox>
-                                <Text text="{view>product}"/>
-                                <Text text="{view>desc}" tooltip="{view>desc}" maxLines="1"
+                                <Text text="{view>Product}"/>
+                                <Text text="{view>ProductDesc}" tooltip="{view>ProductDesc}" maxLines="1"
                                     class="prDesc"/>
                             </VBox>
-                            <Text text="{view>batch}"/>
-                            <Text text="{view>qty} {view>uom}"/>
+                            <Text text="{view>Batch}"/>
+                            <Text text="{view>Qty} {view>Uom}"/>
                             <Text text="{view>/sqty}"/>
                             <Input value="{path: 'view>/pqty'}" type="Number"
                                 width="5rem" change=".onPQtyChange"/>
-                            <Text text="{view>dbin}"/>
+                            <Text text="{view>Destbin}"/>
                         </ColumnListItem>
                     </items>
                 </Table>

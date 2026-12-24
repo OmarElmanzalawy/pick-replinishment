@@ -5,25 +5,20 @@ sap.ui.define([
 ], (Controller, Fragment, JSONModel) => {
     "use strict";
 
-    // Static data for now - to be replaced by a service layer later.
-    const VALID_PICK_HU = "PHU1";
-    const SOURCE_BIN = "BIN0005";
-    const getStaticLines = () => [
-        { id: 1, product: "Prod1", desc: "Nescafe Gold Instant Coffee 200g Jar gposaehgposahgeposahegpohsaegpohsapgehw", batch: "Batch1", qty: 4, ean: "E1", dbin: "BIN1001", uom: "ICS" },
-        { id: 2, product: "Prod1", desc: "Nescafe Gold Instant Coffee 200g Jar", batch: "Batch2", qty: 5, ean: "E1", dbin: "BIN1001", uom: "ICS" },
-        { id: 3, product: "Prod2", desc: "KitKat 4 Finger Chocolate Wafer Bar 41.5g", batch: "Batch3", qty: 3, ean: "E2", dbin: "BIN1001", uom: "ICS" }
-    ];
+    // Only Pick HU accepted for now, its tasks come from the mock data.
+    const VALID_PICK_HU = "10000000000000000001";
 
     return Controller.extend("pickreplinishment.controller.View1", {
         onInit() {
-            this._lines = getStaticLines();
+            this._lines = [];
             this._scannedHUs = [];
             this._messageTimer = null;
 
             this._model = new JSONModel({
                 screen: "scan",
                 pickHU: "",
-                sourceBin: SOURCE_BIN,
+                sourceBin: "",
+                warehouse: "",
                 selected: [],
                 sqty: 0,
                 pqty: 0,
@@ -33,10 +28,18 @@ sap.ui.define([
                 message: { type: "Information", text: "" }
             });
             this.getView().setModel(this._model, "view");
+            this._loadMockData();
             this._info();
         },
 
         /* ---------- helpers ---------- */
+
+        // Mock responses of the two OData entities (see schema/schema.xml), until the service is available.
+        _loadMockData() {
+            const fnLoad = (sFile) => new JSONModel(sap.ui.require.toUrl("pickreplinishment/model/" + sFile));
+            this.getView().setModel(fnLoad("mock-pick-replnset.json"), "pickRepln");
+            this.getView().setModel(fnLoad("mock-pick-ean-valset.json"), "eanVal");
+        },
 
         _text(sKey, aArgs) {
             return this.getOwnerComponent().getModel("i18n").getResourceBundle().getText(sKey, aArgs);
@@ -58,8 +61,15 @@ sap.ui.define([
             setTimeout(() => this.byId(sId)?.focus(), 150);
         },
 
+        // Copies the tasks, so that posting does not change the mock data. OData sends Qty as a string.
+        _getTasks(sPickHU) {
+            return this.getView().getModel("pickRepln").getData()
+                .filter((oTask) => oTask.Pickhu === sPickHU)
+                .map((oTask) => ({ ...oTask, Qty: parseFloat(oTask.Qty) }));
+        },
+
         _openLines() {
-            return this._lines.filter((oLine) => oLine.qty > 0);
+            return this._lines.filter((oLine) => oLine.Qty > 0);
         },
 
         _selectLine(oLine) {
@@ -67,7 +77,7 @@ sap.ui.define([
             this._model.setProperty("/history", []);
             this._model.setProperty("/selected", [{ ...oLine }]);
             this._model.setProperty("/sqty", 0);
-            this._model.setProperty("/pqty", oLine.qty);
+            this._model.setProperty("/pqty", oLine.Qty);
             this._focus("destHUInput");
         },
 
@@ -119,7 +129,10 @@ sap.ui.define([
             if (oInput.getValue().trim() !== VALID_PICK_HU) {
                 return this._error("msgInvalidPickHU");
             }
+            this._lines = this._getTasks(VALID_PICK_HU);
             this._model.setProperty("/pickHU", VALID_PICK_HU);
+            this._model.setProperty("/sourceBin", this._lines[0].Sbin);
+            this._model.setProperty("/warehouse", this._lines[0].Lgnum);
             this._model.setProperty("/screen", "replenish");
             oInput.setValue("");
             this._info();
@@ -146,7 +159,7 @@ sap.ui.define([
         onEANSubmit(oEvent) {
             const oInput = oEvent.getSource();
             const sEAN = oInput.getValue().trim();
-            const aMatches = this._openLines().filter((oLine) => oLine.ean === sEAN);
+            const aMatches = this._openLines().filter((oLine) => oLine.Ean === sEAN);
             oInput.setValue("");
 
             if (!sEAN || aMatches.length === 0) {
@@ -177,7 +190,7 @@ sap.ui.define([
             const iValue = parseInt(oInput.getValue() || 0, 10);
             const iSqty = this._model.getProperty("/sqty");
 
-            if (!(iValue > 0) || iValue > oSel.qty || iValue < iSqty) {
+            if (!(iValue > 0) || iValue > oSel.Qty || iValue < iSqty) {
                 oInput.setValue(this._model.getProperty("/pqty"));
                 return this._error("msgInvalidPQty");
             }
@@ -201,8 +214,8 @@ sap.ui.define([
             const aHistory = this._model.getProperty("/history");
             aHistory.unshift({
                 hu: sHU,
-                product: oSel.product,
-                batch: oSel.batch,
+                product: oSel.Product,
+                batch: oSel.Batch,
                 time: new Date().toLocaleTimeString()
             });
             this._model.setProperty("/history", aHistory);
@@ -224,14 +237,14 @@ sap.ui.define([
 
             if (!oSel) { return this._error("msgSelectProduct"); }
             if (iSqty !== iPqty) { return this._error("msgCountMismatch"); }
-            if (oInput.getValue().trim() !== oSel.dbin) {
-                return this._error("msgBinMismatch", [oSel.dbin]);
+            if (oInput.getValue().trim() !== oSel.Destbin) {
+                return this._error("msgBinMismatch", [oSel.Destbin]);
             }
 
-            this._lines.find((oLine) => oLine.id === oSel.id).qty -= iPqty;
+            this._lines.find((oLine) => oLine.Tanum === oSel.Tanum && oLine.Tapos === oSel.Tapos).Qty -= iPqty;
             this._resetSelection();
 
-            if (this._lines.every((oLine) => oLine.qty <= 0)) {
+            if (this._lines.every((oLine) => oLine.Qty <= 0)) {
                 this._success("msgCompleted");
                 setTimeout(() => this._finish(), 1500);
             } else {
@@ -241,7 +254,7 @@ sap.ui.define([
         },
 
         _finish() {
-            this._lines = getStaticLines();
+            this._lines = [];
             this._model.setProperty("/screen", "scan");
             this._model.setProperty("/pickHU", "");
             this._focus("pickHUInput");
